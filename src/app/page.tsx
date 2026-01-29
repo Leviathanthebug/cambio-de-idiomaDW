@@ -1,6 +1,6 @@
 "use client";
 
-import {useState, useEffect} from "react";
+import { useState, useEffect } from "react";
 import wordsData from "@/data/words.json";
 import LanguageButton from "@/components/LanguageButton";
 
@@ -14,18 +14,31 @@ export default function Home() {
   }, [idioma]);
 
   return (
-      <div style={{padding: "20px", textAlign: "center"}}>
-        <div>
-          <LanguageButton language="Español" onClick={() => setIdioma("es")}/>
-          <LanguageButton language="Ingles" onClick={() => setIdioma("en")}/>
-        </div>
-        <ul style={{listStyle: "none", padding: 0}}>
-          {lista.map((palabra, index) => (
-              <li key={index} style={{fontSize: "1.2rem", margin: "5px 0"}}>
-                {palabra}
-              </li>
-          ))}
-        </ul>
+    <div className="container mt-5 text-center">
+     
+      <div className="d-flex justify-content-center gap-3 mb-4">
+        <LanguageButton
+          language="Español"
+          onClick={() => setIdioma("es")}
+          className="btn btn-primary"
+        />
+        <LanguageButton
+          language="Inglés"
+          onClick={() => setIdioma("en")}
+          className="btn btn-success"
+        />
       </div>
+
+      <ul className="list-group mx-auto" style={{ maxWidth: "400px" }}>
+        {lista.map((palabra, index) => (
+          <li
+            key={index}
+            className="list-group-item d-flex justify-content-center align-items-center py-3"
+          >
+            <span className="fs-5">{palabra}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
